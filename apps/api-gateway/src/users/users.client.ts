@@ -16,6 +16,12 @@ export type SaveAddressInput = { label: string; street: string; details?: string
 
 export type RegisterUserInput = { email: string; name?: string; phone?: string; privacyVersion?: string };
 export type UpdateUserInput = { name?: string; phone?: string };
+export type ProfessionalLeadInput = {
+  name: string; email: string; phone?: string; nif: string; activityRegistered: boolean;
+  businessName?: string; bio?: string; services?: string[]; municipalities?: string[]; availability?: string;
+  privacyAccepted: boolean; privacyVersion: string; companyWebsite?: string;
+};
+export type ProfessionalLead = ProfessionalLeadInput & { id: string; createdAt: string; status: 'pending' | 'accepted' | 'rejected'; reviewedAt: string | null };
 
 export type ProfessionalProfile = {
   id: string;
@@ -112,6 +118,18 @@ export class UsersClient {
 
   update(auth0Id: string, input: UpdateUserInput): Promise<UserProfile> {
     return this.request(this.userPath(auth0Id), { method: 'PATCH', body: JSON.stringify(input) });
+  }
+
+  createProfessionalLead(input: ProfessionalLeadInput): Promise<{ accepted: true }> {
+    return this.request('/professional-leads', { method: 'POST', body: JSON.stringify(input) });
+  }
+
+  adminListProfessionalLeads(): Promise<ProfessionalLead[]> {
+    return this.request('/professional-leads');
+  }
+
+  adminReviewProfessionalLead(id: string, adminId: string, decision: 'accepted' | 'rejected'): Promise<ProfessionalLead> {
+    return this.request(`/professional-leads/${encodeURIComponent(id)}/decision`, { method: 'PATCH', body: JSON.stringify({ decision, reviewedBy: adminId }) });
   }
 
   listFavorites(auth0Id: string): Promise<{ favorites: string[] }> {

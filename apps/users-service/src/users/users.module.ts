@@ -8,10 +8,12 @@ import { StorageModule } from '../storage/storage.module.js';
 import { Auth0ErasureService } from './auth0-erasure.service.js';
 import { AddressesController } from './addresses.controller.js';
 import { AddressesService } from './addresses.service.js';
+import { ProfessionalLeadsController } from './professional-leads.controller.js';
+import { ProfessionalLeadsService } from './professional-leads.service.js';
 
 @Module({
   imports: [DatabaseModule, EventsModule, StorageModule],
-  controllers: [UsersController, PrivacyController, AddressesController],
-  providers: [UsersService, Auth0ErasureService, AddressesService],
+  controllers: [UsersController, PrivacyController, AddressesController, ProfessionalLeadsController],
+  providers: [UsersService, Auth0ErasureService, AddressesService, ProfessionalLeadsService],
 })
 export class UsersModule {}

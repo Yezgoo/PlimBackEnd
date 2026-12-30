@@ -25,6 +25,36 @@ model User {
   @@map("users")
 }
 
+enum ProfessionalLeadStatus {
+  pending
+  accepted
+  rejected
+}
+
+// A public website application, before the person creates an authenticated app account.
+model ProfessionalLead {
+  id                 String   @id @default(uuid()) @db.Uuid
+  name               String
+  email              String
+  phone              String?
+  nif                String?
+  activityRegistered Boolean? @map("activity_registered")
+  businessName       String?  @map("business_name")
+  bio                String?
+  services           String[] @default([])
+  municipalities     String[] @default([])
+  availability       String?
+  privacyVersion     String   @map("privacy_version")
+  status             ProfessionalLeadStatus @default(pending)
+  reviewedAt         DateTime? @map("reviewed_at")
+  reviewedBy         String? @map("reviewed_by")
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([email])
+  @@map("professional_leads")
+}
+
 model UserConsent {
   userId String @map("user_id") @db.Uuid
   version String
